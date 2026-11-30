@@ -6,6 +6,11 @@ Durante os testes de uma aplicação, os analistas registram as falhas encontrad
 
 > 📘 A documentação técnica completa, com cada função, regra, fluxo e exemplo explicados em detalhe, está em **[DOCUMENTACAO.md](DOCUMENTACAO.md)**.
 
+## Material de estudo da equipe
+
+- [Resumo para estudo e apresentação](docs/RESUMO_APRESENTACAO.md): explicação do código, roteiro da apresentação, perguntas prováveis e questionário com gabarito
+- [Versão em PDF](docs/Resumo_Bug_Tracker.pdf), com o diagrama do ciclo de vida
+
 ## Como compilar e executar
 
 ```bash
