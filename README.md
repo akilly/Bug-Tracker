@@ -9,11 +9,13 @@ Durante os testes de uma aplicação, os analistas registram as falhas encontrad
 ## Como compilar e executar
 
 ```bash
-g++ -std=c++11 -Wall -o bugtracker bugtracker.cpp
+g++ -o bugtracker bugtracker.cpp
 ./bugtracker        # no Windows: bugtracker.exe
 ```
 
 Deixe o arquivo `defeitos.txt` na mesma pasta do executável para usar a importação (opção 12 do menu).
+
+O código usa só conteúdos de lógica de programação: variáveis, `if`/`else`, `switch`, laços `for`/`while`/`do-while`, funções, vetores, matriz, `struct` e leitura de arquivo com `ifstream`. O cadastro guarda até **50 defeitos**.
 
 ## Funcionalidades
 
@@ -21,7 +23,7 @@ Deixe o arquivo `defeitos.txt` na mesma pasta do executável para usar a importa
 |---|---|---|
 | 1 | `cadastrarDefeito()` | Cadastra um defeito (ID, módulo, descrição, severidade). Todo defeito começa com status **Novo** |
 | 2 | `consultarDefeito()` | Mostra todos os dados de um defeito |
-| 3 | `listarDefeitos()` | Lista todos os defeitos em uma tabela |
+| 3 | `listarDefeitos()` | Lista todos os defeitos, um por linha |
 | 4 | `atribuirDefeito()` | Define o responsável e muda o status para **Em correcao** |
 | 5 | `registrarCorrecao()` | Registra a correção feita e muda o status para **Aguardando teste** |
 | 6 | `executarReteste()` | Registra o resultado do reteste: **Aprovado** ou **Reprovado** |
@@ -48,18 +50,18 @@ Encerrado (defeito voltou a acontecer) -> Reaberto
 A matriz guarda quantos defeitos existem em cada **módulo** (linhas) para cada **severidade** (colunas). Com dois laços aninhados, o programa calcula:
 - o total de defeitos por módulo;
 - o total de defeitos por severidade;
-- o módulo com mais falhas críticas (avisando se houver empate).
+- o módulo com mais falhas críticas.
 
 ## Formato do `defeitos.txt`
 
-Arquivo de texto UTF-8, com um defeito por linha. A primeira linha pode ser um cabeçalho (é opcional):
+Arquivo de texto, com um defeito por linha. A primeira linha pode ser um cabeçalho (é opcional):
 
 ```
 codigo;modulo;descricao;severidade;status
 101;Login;Senha aceita com espacos no final;2;Novo
 ```
 
-Uma linha é rejeitada quando o código é inválido ou repetido, o módulo não existe, a severidade não está entre 1 e 3, o status não é reconhecido ou a quantidade de campos está errada.
+Uma linha é rejeitada quando o código é inválido ou repetido, o módulo não existe, a severidade não está entre 1 e 3, o status não é reconhecido, a quantidade de campos está errada ou o cadastro já tem 50 defeitos.
 
 O arquivo de exemplo tem 9 registros válidos e 5 inválidos de propósito, para mostrar a validação funcionando.
 
